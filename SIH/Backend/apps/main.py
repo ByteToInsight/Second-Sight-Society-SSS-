@@ -1,0 +1,24 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from apps.router import auth, chat, predict
+
+app = FastAPI(title="Medical Chatbot API")
+
+origins = [
+    "http://localhost",
+    "http://127.0.0.1",
+    "*"
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Routers with prefixes
+app.include_router(auth.router, prefix="/auth", tags=["auth"])
+app.include_router(chat.router, prefix="/chat", tags=["chat"])
+app.include_router(predict.router, prefix="/predict", tags=["predict"])

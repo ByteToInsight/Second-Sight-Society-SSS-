@@ -1,0 +1,6 @@
+{
+  "fever": ["fever", "high temperature", "temperature", "temp"],
+  "sore_throat": ["sore throat", "throat pain", "pharyngitis"],
+  "shortness_of_breath": ["shortness of breath", "can't breathe", "breathless", "dyspnea"],
+  "cough": ["cough", "coughing", "dry cough", "productive cough"]
+}
